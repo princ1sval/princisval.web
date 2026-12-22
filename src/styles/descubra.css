@@ -1,0 +1,898 @@
+/* =========================================================
+   Descubra o site que te ajuda (src/js/descubra.js)
+   À esquerda, as perguntas; à direita, o site de exemplo que
+   muda a cada resposta. No celular, o exemplo vira uma janela
+   baixa em cima da pergunta e aparece inteiro no resultado.
+   ========================================================= */
+
+.icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.descubra__intro {
+  max-width: 38rem;
+  margin-top: var(--espaco-4);
+  color: var(--cor-cinza);
+  font-size: var(--texto-grande);
+}
+
+/* ---------- Layout: pergunta, exemplo e caixas ---------- */
+
+/* Celular: uma coluna. Durante as perguntas, o exemplo vem primeiro e
+   fica preso no alto da tela enquanto a pessoa desce pelas caixas
+   (por isso flex: no grid o sticky não passaria da própria linha). */
+.descubra__app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-5);
+  margin-top: var(--espaco-6);
+  scroll-margin-top: var(--espaco-3);
+}
+
+@media (max-width: 63.99rem) {
+  .descubra__app:not([data-passo="3"]) .descubra__previa {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    order: -1;
+    padding-top: var(--espaco-3);
+    background-color: var(--cor-carbono);
+  }
+}
+
+@media (min-width: 64rem) {
+  .descubra__topo { grid-area: topo; }
+  .descubra__previa { grid-area: previa; }
+  .descubra__corpo { grid-area: corpo; }
+
+  .descubra__app {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "topo previa" "corpo previa";
+    column-gap: var(--espaco-8);
+    margin-top: var(--espaco-7);
+  }
+}
+
+/* ---------- Pergunta ---------- */
+
+.descubra__progresso {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+  color: var(--cor-cinza);
+}
+
+.descubra__barras {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.descubra__barras i {
+  width: 2.25rem;
+  height: 3px;
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-borda);
+}
+
+.descubra__barras .cheia {
+  background-color: var(--cor-lima);
+}
+
+.descubra__topo h3 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+/* O foco vai para a pergunta por código, só para o leitor de tela: sem contorno */
+.descubra__topo h3:focus {
+  outline: none;
+}
+
+.descubra__detalhe {
+  margin-top: var(--espaco-3);
+  color: var(--cor-cinza);
+  font-size: var(--texto-grande);
+}
+
+/* ---------- Caixas de resposta ---------- */
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-3);
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: max(4.25rem, var(--alvo-toque));
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-botao);
+  background-color: var(--cor-carbono);
+  color: var(--cor-gelo);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+}
+
+.opcao .icone {
+  color: var(--cor-cinza);
+  transition: color 0.15s;
+}
+
+.opcao__texto {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.opcao b {
+  font-weight: 500;
+}
+
+.opcao small {
+  color: var(--cor-cinza);
+  font-size: 0.875em;
+}
+
+@media (hover: hover) {
+  .opcao:hover {
+    border-color: var(--cor-cinza);
+  }
+
+  .opcao:hover .icone {
+    color: var(--cor-gelo);
+  }
+}
+
+.opcao[aria-pressed="true"] {
+  border-color: var(--cor-lima);
+  background-color: #171d11; /* carbono com um toque de lima */
+  box-shadow: inset 0 0 0 1px var(--cor-lima);
+}
+
+.opcao[aria-pressed="true"] .icone {
+  color: var(--cor-lima);
+}
+
+.opcao--apagada {
+  opacity: 0.45;
+}
+
+@media (max-width: 47.99rem) {
+  .opcoes {
+    gap: var(--espaco-2);
+  }
+
+  .opcao {
+    padding: var(--espaco-3);
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Campos, recados e botões ---------- */
+
+.campo {
+  width: 100%;
+  min-height: max(3.25rem, var(--alvo-toque));
+  padding: 0 var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-botao);
+  background-color: var(--cor-carbono);
+  color: var(--cor-gelo);
+  font-size: max(16px, var(--texto-base)); /* abaixo de 16 px o iPhone dá zoom sozinho */
+}
+
+.campo::placeholder {
+  color: var(--cor-cinza);
+  opacity: 1;
+}
+
+.campo:focus {
+  border-color: var(--cor-lima);
+  outline: none;
+}
+
+.descubra__outro {
+  margin-top: var(--espaco-5);
+}
+
+.descubra__outro div {
+  display: flex;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-3);
+}
+
+.descubra__app button.botao {
+  cursor: pointer;
+}
+
+.descubra__app button.botao:disabled {
+  border-color: var(--cor-borda);
+  background-color: transparent;
+  color: var(--cor-cinza);
+  cursor: default;
+}
+
+.descubra__recado {
+  min-height: 1.55em;
+  margin-top: var(--espaco-3);
+  color: var(--cor-cinza);
+}
+
+.descubra__acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-4);
+}
+
+.descubra__voltar {
+  min-height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-cinza);
+  cursor: pointer;
+}
+
+.descubra__voltar:hover {
+  color: var(--cor-gelo);
+}
+
+/* ---------- Resultado ---------- */
+
+.descubra__topo .descubra__resposta {
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.ajuda {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espaco-4);
+  padding-block: var(--espaco-5);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.ajuda__numero,
+.previa__marcador {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--cor-lima);
+  color: var(--cor-carbono);
+  font-weight: 500;
+}
+
+.ajuda__queixa {
+  color: var(--cor-cinza);
+}
+
+.ajuda h4 {
+  margin: var(--espaco-1) 0 var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-h3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.descubra__final {
+  padding-top: var(--espaco-5);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.descubra__final .botao {
+  width: 100%;
+}
+
+.descubra__final summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  margin-top: var(--espaco-2);
+  color: var(--cor-cinza);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  list-style: none;
+}
+
+.descubra__final summary::-webkit-details-marker {
+  display: none;
+}
+
+.descubra__final summary:hover {
+  color: var(--cor-gelo);
+}
+
+.descubra__mensagem {
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-botao);
+  background-color: var(--cor-superficie);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .descubra__final .botao {
+    width: auto;
+  }
+}
+
+/* ---------- O exemplo: de onde vem → site → mensagem ---------- */
+
+.descubra__nome {
+  margin-bottom: var(--espaco-5);
+}
+
+.descubra__nome label {
+  display: block;
+  margin-bottom: var(--espaco-2);
+}
+
+.descubra__aviso {
+  margin-top: var(--espaco-3);
+  color: var(--cor-cinza);
+  font-size: 0.875em;
+}
+
+.previa__trilho {
+  position: relative;
+  transform: translateY(var(--sobe, 0));
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* No celular, durante as perguntas, o exemplo é uma janela baixa */
+@media (max-width: 63.99rem) {
+  /* no tablet, não deixa o exemplo ficar gigante */
+  .previa__janela {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .descubra__app:not([data-passo="3"]) .previa__janela {
+    height: 11.5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .descubra__app:not([data-passo="3"]) .descubra__aviso {
+    display: none;
+  }
+
+  .descubra__app[data-passo="3"] .previa__trilho {
+    transform: none;
+  }
+}
+
+/* De onde a pessoa vem */
+.previa__entrada {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+
+.previa__entrada--aberta {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.previa__balao {
+  position: relative;
+  min-height: 0;
+  width: fit-content;
+  max-width: 88%;
+  color: var(--cor-gelo);
+}
+
+.previa__entrada:not(.previa__entrada--aberta) .previa__balao {
+  overflow: hidden;
+}
+
+.previa__balao > span:first-child {
+  display: block;
+  margin-bottom: 0.875rem;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px 16px 16px 4px;
+  background-color: var(--cor-superficie);
+  line-height: 1.4;
+}
+
+/* O que aparece no Google */
+.previa__busca {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+
+.previa__busca.parte--aberta {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.previa__busca-dentro {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.previa__busca-caixa {
+  position: relative;
+  margin-bottom: 0.875rem;
+  padding: var(--espaco-3) var(--espaco-4) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  background-color: var(--cor-gelo);
+  color: var(--cor-carbono);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.previa__pesquisa {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding-bottom: var(--espaco-3);
+  border-bottom: 1px solid #d5d8d3;
+}
+
+.previa__pesquisa .icone {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.previa__achado {
+  display: grid;
+  padding-top: var(--espaco-3);
+  line-height: 1.35;
+}
+
+.previa__achado b {
+  color: #1a3fae;
+  font-size: 1.125em;
+  font-weight: 500;
+}
+
+.previa__achado small,
+.previa__achado span {
+  color: var(--cor-cinza-texto);
+}
+
+.previa__endereco {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A mensagem que chega: só no resultado */
+.previa__recado {
+  display: none;
+  width: fit-content;
+  max-width: 88%;
+  margin: 0.875rem 0 0 auto;
+}
+
+.previa__recado small {
+  display: block;
+  margin-bottom: var(--espaco-1);
+  color: var(--cor-cinza);
+  font-size: 0.875em;
+  text-align: right;
+}
+
+.previa__recado p {
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: 16px 16px 4px 16px;
+  background-color: var(--cor-lima);
+  color: var(--cor-carbono);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.previa__janela--final .previa__recado {
+  display: block;
+  animation: chega 0.5s 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  transform-origin: 100% 0;
+}
+
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem) scale(0.9);
+  }
+}
+
+/* Números que ligam o exemplo às explicações: só no resultado */
+.previa__marcador {
+  display: none;
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  z-index: 2;
+}
+
+.previa__busca-caixa .previa__marcador {
+  top: 0.625rem;
+  right: 0.625rem;
+}
+
+.previa__janela--final .previa__marcador {
+  display: grid;
+}
+
+.previa__entrada.acesa .previa__balao > span:first-child,
+.previa__busca.acesa .previa__busca-caixa {
+  border-color: var(--cor-lima);
+  box-shadow: 0 0 0 1px var(--cor-lima);
+}
+
+/* ---------- O site de exemplo ----------
+   Tudo em em, a partir de um tamanho ligado à largura da moldura
+   (cqw = 1% dela): o site encolhe e cresce inteiro, como um print. */
+
+.mini {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--mini-fundo);
+  color: var(--mini-texto);
+  transition: background-color 0.35s, color 0.35s;
+}
+
+.mini__pagina {
+  font-size: 2.9cqw;
+  line-height: 1.35;
+}
+
+.mini b,
+.mini__titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.previa__moldura--serifa :is(.mini b, .mini__titulo) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mini__menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.1em 1.6em;
+  background-color: var(--mini-cheia);
+  color: var(--mini-sobre-cheia);
+  transition: background-color 0.35s, color 0.35s;
+}
+
+.mini__logo {
+  overflow: hidden;
+  font-size: 1.2em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini__links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.9em;
+}
+
+.mini__links i,
+.mini__linhas i {
+  display: block;
+  height: 0.45em;
+  border-radius: 1em;
+  background-color: currentColor;
+  opacity: 0.28;
+}
+
+.mini__links i {
+  width: 2.6em;
+}
+
+.mini__linhas {
+  display: grid;
+  gap: 0.55em;
+  width: 100%;
+  margin-block: 0.9em;
+}
+
+.mini__linhas i:last-child {
+  width: 62%;
+}
+
+.mini__abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 1.6em;
+  min-height: 17em;
+  padding: 1em 1.6em 2em;
+  background-color: var(--mini-cheia);
+  color: var(--mini-sobre-cheia);
+  transition: background-color 0.35s, color 0.35s;
+}
+
+.mini__titulo {
+  display: block;
+  font-size: 2.35em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.mini__botao {
+  display: inline-block;
+  padding: 0.65em 1.2em;
+  border-radius: 0.8em;
+  background-color: var(--mini-destaque);
+  color: var(--mini-sobre);
+  font-weight: 600;
+  transition: background-color 0.35s, color 0.35s;
+}
+
+/* A figura da abertura: o ícone da profissão dentro de uma forma */
+.mini__forma {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-height: 14.5em;
+  margin-inline: auto;
+  width: 100%;
+  background-color: var(--mini-forma);
+  color: var(--mini-texto);
+  transition: background-color 0.35s, color 0.35s, border-radius 0.35s;
+}
+
+.mini__forma .icone {
+  width: 52%;
+  height: auto;
+  stroke-width: 1.1;
+}
+
+[data-forma="arco"] .mini__forma { border-radius: 50% 50% 0.8em 0.8em / 40% 40% 0.8em 0.8em; }
+[data-forma="circulo"] .mini__forma { width: 13.5em; max-width: 100%; aspect-ratio: 1; border-radius: 50%; }
+[data-forma="quadro"] .mini__forma { aspect-ratio: 1; border-radius: 0.8em; }
+
+/* Abertura cheia: a cor sobre a cor do texto troca o botão */
+[data-abertura="cheia"] .mini__abertura .mini__botao {
+  background-color: var(--mini-forma);
+  color: var(--mini-texto);
+}
+
+[data-abertura="centro"] .mini__abertura {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.1em;
+  text-align: center;
+}
+
+[data-abertura="centro"] .mini__forma {
+  order: -1;
+  width: 9em;
+  max-height: 10em;
+}
+
+[data-abertura="centro"] .mini__abertura .mini__linhas {
+  justify-items: center;
+}
+
+/* Partes: abrem com a altura animada */
+.parte {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.parte--aberta {
+  grid-template-rows: 1fr;
+}
+
+.parte__dentro {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.parte__miolo {
+  padding: 1.5em 1.6em;
+  border-top: 1px solid color-mix(in srgb, var(--mini-texto) 14%, transparent);
+}
+
+.parte__miolo > b,
+.mini__sobre b {
+  display: block;
+  font-size: 1.45em;
+  line-height: 1.2;
+}
+
+.parte .previa__marcador {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.parte.acesa .parte__dentro {
+  box-shadow: inset 0 0 0 3px var(--cor-lima);
+}
+
+.mini__tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.mini__imagem {
+  display: grid;
+  place-items: center;
+  height: 5.6em;
+  margin-bottom: 0.5em;
+  border-radius: 0.6em;
+  background-color: var(--mini-suave);
+  color: var(--mini-texto);
+  transition: background-color 0.35s, color 0.35s;
+}
+
+.mini__imagem .icone {
+  width: 2.2em;
+  height: 2.2em;
+  opacity: 0.55;
+}
+
+.mini__sobre {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4em;
+}
+
+.mini__sobre .mini__linhas {
+  margin-bottom: 0;
+}
+
+.mini__retrato {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--mini-suave);
+}
+
+.mini__retrato .icone {
+  width: 52%;
+  height: auto;
+}
+
+.mini__etapa {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  line-height: 1.2;
+}
+
+.mini__etapa em {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background-color: var(--mini-destaque);
+  color: var(--mini-sobre);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.mini__duvida {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding-block: 0.6em;
+  border-bottom: 1px solid color-mix(in srgb, var(--mini-texto) 18%, transparent);
+}
+
+.mini__duvida i {
+  font-style: normal;
+}
+
+.parte--chamar .parte__miolo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding-right: 5em; /* o botão redondo fica neste canto */
+  background-color: var(--mini-destaque);
+  color: var(--mini-sobre);
+}
+
+.parte--chamar .mini__botao {
+  flex-shrink: 0;
+  background-color: var(--mini-sobre);
+  color: var(--mini-destaque);
+}
+
+.parte--chamar .previa__marcador {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Vagas: os lugares do site que esperam as respostas */
+.mini__vaga {
+  max-height: 7.5em;
+  padding: 0.6em 1.6em;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.65, 0, 0.35, 1), padding 0.45s, opacity 0.2s;
+}
+
+.mini__vaga i {
+  display: block;
+  height: 5.6em;
+  border: 1px dashed color-mix(in srgb, var(--mini-texto) 34%, transparent);
+  border-radius: 0.8em;
+}
+
+.mini__vaga--ocupada {
+  max-height: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+
+.mini__rodape {
+  padding: 1.2em 1.6em;
+  border-top: 1px solid color-mix(in srgb, var(--mini-texto) 14%, transparent);
+  opacity: 0.75;
+}
+
+.mini__flutuante {
+  position: absolute;
+  right: 3.5cqw;
+  bottom: 3cqw;
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background-color: var(--mini-destaque);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  color: var(--mini-sobre);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mini__flutuante .icone {
+  width: 55%;
+  height: 55%;
+}
+
+.previa__moldura--zap .mini__flutuante {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previa__janela--final .previa__recado {
+    animation-delay: 0s;
+  }
+}
