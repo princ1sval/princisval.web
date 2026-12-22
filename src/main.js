@@ -27,7 +27,7 @@ import './styles/descubra.css' // descubra o site que te ajuda: perguntas e site
 //    tela antes deste arquivo baixar). Os efeitos da abertura esperam
 //    o corte dela com introCortou(), do ./js/loader.js.
 import { iniciarHero } from './js/hero.js'
-import { iniciarEsfera } from './js/ascii-sphere.js'
+import { iniciarMoldura } from './js/moldura.js'
 import { iniciarProfundidade } from './js/depth-scroll.js'
 import { iniciarPortfolio } from './js/portfolio.js'
 import { iniciarDescubra } from './js/descubra.js'
@@ -37,8 +37,9 @@ import { iniciarAvisoRolar } from './js/aviso-rolar.js'
 // 2. Título acendendo letra por letra (começa junto com o corte da tela)
 iniciarHero()
 
-// 3. Esfera de caracteres ao fundo da abertura (aparece junto com o corte)
-iniciarEsfera()
+// 3. A moldura de navegador em volta da abertura (abre junto com o corte)
+//    (antes da profundidade, que usa o tamanho dela)
+iniciarMoldura()
 
 // 4. Rolagem com profundidade: o título encolhe e o caminho do cliente aparece
 iniciarProfundidade()

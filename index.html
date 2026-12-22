@@ -726,11 +726,6 @@
       })();
     </script>
 
-    <!-- Esfera de caracteres (src/js/ascii-sphere.js): canvas fixo atrás da página
-         inteira. No topo é a esfera; ao rolar, ela explode e os caracteres ficam
-         espalhados como fundo do resto do site. Só enfeite: aria-hidden. -->
-    <canvas class="esfera" aria-hidden="true"></canvas>
-
     <!-- ================= CABEÇALHO ================= -->
     <header class="topo">
       <a class="logo" href="#inicio" aria-label="Princípio Web, voltar ao início">
@@ -761,6 +756,19 @@
            depth-scroll.js prende a cena na tela ao rolar: o título encolhe e
            sobe e as etapas do caminho aparecem embaixo dele. -->
       <div class="cena">
+      <!-- A moldura: uma janela de navegador em volta da abertura, com o endereço
+           sendo digitado (src/js/moldura.js). Ao rolar no computador, ela encolhe e
+           vira a janela da etapa 2 do caminho. Só enfeite: aria-hidden. -->
+      <div class="moldura" aria-hidden="true">
+        <div class="moldura__barra">
+          <i></i><i></i><i></i>
+          <p class="moldura__endereco mono">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            <span class="moldura__texto">seunegocio.com.br</span>
+          </p>
+        </div>
+      </div>
+
       <!-- ================= 1. ABERTURA =================
            data-intro-entrada: entra subindo logo depois da tela de carregamento,
            na ordem do HTML. ="linhas": o texto entra linha a linha.

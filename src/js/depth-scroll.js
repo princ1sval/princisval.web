@@ -2,7 +2,8 @@
 // Rolagem com profundidade
 // No computador, a cena (abertura + caminho do cliente) fica presa
 // na tela enquanto a pessoa rola: o título encolhe e sobe, o resto
-// da abertura some, a esfera faz o big bang e o caminho se monta
+// da abertura some, a moldura encolhe até virar a janela da etapa 2
+// (o site de exemplo abre dentro dela) e o caminho se monta
 // embaixo do título, etapa por etapa: a busca no Google sendo
 // digitada, o site abrindo e a conversa chegando no WhatsApp.
 // Depois a página volta a rolar normal.
@@ -19,16 +20,12 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { introCortou } from './loader.js'
-import { esfera } from './ascii-sphere.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
 // ---------- Ajustes: mude aqui ----------
 const DURACAO = 2.1 // quanto se rola com a cena presa, em alturas de tela (2.1 = 210%)
 const SUAVE = 1.2 // segundos que a animação leva para alcançar a rolagem (0 = colada nela; mais = mais amortecida)
-const BIG_BANG = 2.4 // segundos que o big bang leva para tocar inteiro (junta, bolinha e explosão)
-const BIG_BANG_VOLTA = 1.4 // segundos para a esfera se refazer quando a pessoa volta ao topo
-const BIG_BANG_GATILHO = 40 // px de rolagem que disparam o big bang
 const TITULO_ESCALA = 0.55 // tamanho final do título
 const TITULO_ALTURA = 0.1 // ...mas ele nunca passa desta fração da altura da tela (vale nas telas baixas)
 const TITULO_TOPO = 0.07 // onde o título termina: fração da altura da tela, a partir do topo
@@ -39,22 +36,8 @@ const CHEGA = 'power2.out' // curva dos desenhos: chegam rápido e pousam devaga
 const BUSCA = 0.25
 const SITE = 1.05
 const CONVERSA = 1.45
+const MOLDURA = 0.9 // a moldura chega no lugar do site antes de ele abrir (tem que ser menor que SITE)
 const FIM = 2.25 // um respiro com tudo montado antes de a página voltar a rolar
-
-// Big bang da esfera: NÃO segue a rolagem px a px (aí a roda do mouse
-// "picota" a animação). A primeira rolada dispara e ele toca inteiro, no
-// tempo dele, seja a rolada rápida ou devagar. Voltando ao topo, a esfera
-// se refaz. O GSAP anima o número esfera.explosao (0 → 1); o
-// ascii-sphere.js desenha cada fase a partir dele.
-// Chamado dentro do gsap.matchMedia: com movimento reduzido, nem liga.
-function ligarBigBang() {
-  ScrollTrigger.create({
-    start: BIG_BANG_GATILHO,
-    end: 'max',
-    onEnter: () => gsap.to(esfera, { explosao: 1, duration: BIG_BANG, ease: 'none', overwrite: true }),
-    onLeaveBack: () => gsap.to(esfera, { explosao: 0, duration: BIG_BANG_VOLTA, ease: 'power2.inOut', overwrite: true }),
-  })
-}
 
 /** Liga a rolagem com profundidade. */
 export function iniciarProfundidade() {
@@ -63,6 +46,7 @@ export function iniciarProfundidade() {
   const titulo = cena.querySelector('.abertura h1')
   const resto = cena.querySelectorAll('.abertura > :not(h1)') // pílula, rótulo, subtítulo, botões
   const caminho = cena.querySelector('.caminho')
+  const moldura = cena.querySelector('.moldura')
   const parte = (seletor) => caminho.querySelectorAll(seletor)
   const topo = document.querySelector('.topo') // o menu, acima da cena
   const alturaTopo = () => (topo ? topo.offsetHeight : 0)
@@ -123,8 +107,24 @@ export function iniciarProfundidade() {
       0,
     )
 
-    // 3. Big bang: toca no tempo dele (ver ligarBigBang, lá embaixo)
-    ligarBigBang()
+    // 3. A moldura encolhe até o lugar exato da janela da etapa 2. O título sai
+    // dela por cima, passando pela barra: o endereço apaga nessa hora e volta depois
+    const janela = caminho.querySelector('.janela')
+    const endereco = moldura.querySelector('.moldura__endereco')
+    linha.to(
+      moldura,
+      {
+        x: () => caminho.offsetLeft + janela.offsetLeft - moldura.offsetLeft,
+        y: () => caminho.offsetTop + janela.offsetTop - alturaTopo() - moldura.offsetTop,
+        scaleX: () => janela.offsetWidth / moldura.offsetWidth,
+        scaleY: () => janela.offsetHeight / moldura.offsetHeight,
+        duration: MOLDURA,
+        ease: 'power1.inOut',
+      },
+      0,
+    )
+    linha.to(endereco, { opacity: 0, duration: 0.12 }, 0.12)
+    linha.to(endereco, { opacity: 1, duration: 0.12 }, MOLDURA - 0.05)
 
     // 4. A linha que liga as etapas: chega em cada ponto junto com a etapa dele.
     // Os pontos ficam a 28% e 79% da largura (as posições dos textos no caminho.css)
@@ -139,9 +139,10 @@ export function iniciarProfundidade() {
     linha.fromTo(parte('.busca__texto'), { '--digitado': '0%' }, { '--digitado': '100%', duration: 0.35 }, BUSCA + 0.25)
     linha.from(parte('.busca__achado, .busca__outro'), { y: 14, autoAlpha: 0, duration: 0.12, stagger: 0.05 }, BUSCA + 0.6)
 
-    // 6. Etapa 2: o site abre, saindo de trás da busca
+    // 6. Etapa 2: o site abre dentro da moldura, que já está no lugar e some por baixo
     linha.from(parte('.etapa:nth-child(2) .etapa__texto'), { autoAlpha: 0, duration: 0.15 }, SITE + 0.05)
-    linha.from(parte('.janela'), { x: -320, scale: 0.7, autoAlpha: 0, duration: 0.4, ease: CHEGA }, SITE)
+    linha.from(janela, { autoAlpha: 0, duration: 0.3 }, SITE)
+    linha.to(moldura, { opacity: 0, duration: 0.05 }, SITE + 0.35)
 
     // 7. Etapa 3: o celular sobe e as mensagens chegam uma por uma
     linha.from(parte('.etapa:nth-child(3) .etapa__texto'), { autoAlpha: 0, duration: 0.15 }, CONVERSA + 0.1)
@@ -160,9 +161,6 @@ export function iniciarProfundidade() {
 
   // ---------- Celular e tablet ----------
   telas.add('(max-width: 63.99rem) and (prefers-reduced-motion: no-preference)', () => {
-    // Big bang no celular: igual ao computador, toca no tempo dele
-    ligarBigBang()
-
     // Cada desenho sobe e aparece ao entrar na tela. Os textos ficam parados.
     parte('.busca, .janela, .fone').forEach((desenho) => {
       gsap.from(desenho, {
