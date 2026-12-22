@@ -307,9 +307,74 @@ a.projeto__print:hover {
   background-color: var(--cor-lima);
   color: var(--cor-carbono); /* o ícone usa currentColor, então pega esta cor */
   box-shadow: var(--sombra-flutuante);
+  transition: opacity 0.25s ease, visibility 0.25s, translate 0.25s ease; /* ver o aviso de rolar */
 }
 
 .whatsapp-flutuante:hover {
   background-color: var(--cor-gelo);
   color: var(--cor-carbono);
+}
+
+/* ---------- Aviso de rolar ----------
+   Faixa fixa no pé da primeira tela. Só aparece com a classe com-aviso no
+   <html>, que o aviso-rolar.js põe e tira (sem JavaScript, ela não aparece). */
+
+.aviso-rolar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5; /* abaixo do botão do WhatsApp */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  height: var(--aviso-altura);
+  border-top: 1px solid var(--cor-lima);
+  background-color: var(--cor-superficie);
+  color: var(--cor-gelo);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 100%;
+  transition: opacity 0.25s ease, visibility 0.25s, translate 0.25s ease;
+}
+
+.com-aviso .aviso-rolar {
+  opacity: 1;
+  visibility: visible;
+  translate: 0;
+}
+
+.aviso-rolar:hover {
+  color: var(--cor-lima);
+}
+
+/* A faixa encosta nas bordas da tela: o contorno do teclado vai para dentro */
+.aviso-rolar:focus-visible {
+  outline-offset: -5px;
+}
+
+.aviso-rolar svg {
+  color: var(--cor-lima);
+  animation: aviso-desce 1.6s ease-in-out infinite;
+}
+
+@keyframes aviso-desce {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* O botão do WhatsApp abre espaço para a faixa. No celular ele espera ela sair:
+   ali cobriria os botões da abertura, que já têm o "Chamar no WhatsApp" */
+.com-aviso .whatsapp-flutuante {
+  translate: 0 calc(var(--aviso-altura) * -1);
+}
+
+@media (max-width: 47.99rem) {
+  .com-aviso .whatsapp-flutuante {
+    opacity: 0;
+    visibility: hidden;
+  }
 }

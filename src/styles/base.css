@@ -161,7 +161,7 @@ summary {
 
 /* A seção recebe o foco quando o menu leva até ela (menu.js), só para o Tab
    continuar dali. Não é um botão, então não ganha contorno. */
-section[tabindex="-1"]:focus {
+:is(section, .caminho)[tabindex="-1"]:focus {
   outline: none;
 }
 

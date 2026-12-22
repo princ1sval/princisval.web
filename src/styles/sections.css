@@ -97,6 +97,18 @@ main > section:last-child {
   font-size: var(--texto-nav);
 }
 
+/* Celular estreito (360 px, comum no Android): sem isto o logo e o botão
+   não cabem lado a lado e quebram em duas linhas */
+@media (max-width: 23.4rem) {
+  .topo {
+    gap: var(--espaco-3);
+  }
+
+  .nav .botao {
+    padding-inline: var(--espaco-3);
+  }
+}
+
 @media (min-width: 48rem) {
   .topo {
     padding-block: var(--espaco-5);
@@ -151,6 +163,7 @@ main > section:last-child {
   align-items: flex-start; /* no celular, tudo alinhado à esquerda */
   gap: var(--espaco-5);
   padding-top: var(--espaco-8);
+  scroll-margin-top: 10rem; /* mais que a altura do menu: o logo leva ao topo de tudo, com o menu junto */
 }
 
 /* O texto da abertura fica na frente do caminho */
@@ -193,6 +206,25 @@ main > section:last-child {
   .abertura__botoes {
     flex-direction: row;
     justify-content: center;
+  }
+}
+
+/* Telas baixas (celular com a barra do navegador, notebook pequeno): a abertura
+   aperta um pouco, para os botões e o aviso de rolar caberem juntos */
+@media (max-width: 47.99rem) and (max-height: 45rem) {
+  .abertura {
+    gap: var(--espaco-4);
+    padding-top: var(--espaco-5);
+  }
+
+  .abertura__subtitulo {
+    font-size: 0.9375rem; /* 15 px: a primeira frase cabe em uma linha */
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 42rem) {
+  .abertura {
+    padding-top: var(--espaco-8);
   }
 }
 

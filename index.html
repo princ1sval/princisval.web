@@ -748,6 +748,14 @@
       </nav>
     </header>
 
+    <!-- Aviso de rolar: faixa fixa no pé da primeira tela, que some quando a pessoa
+         começa a rolar (src/js/aviso-rolar.js). O clique leva até o fim do caminho
+         do cliente, passando pelas etapas. -->
+    <a class="aviso-rolar" href="#caminho" data-intro-entrada="ultimo">
+      Veja como um site traz cliente
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+    </a>
+
     <main>
       <!-- Cena: a abertura e o caminho do cliente juntos. No computador, o
            depth-scroll.js prende a cena na tela ao rolar: o título encolhe e
@@ -775,8 +783,9 @@
            as etapas aparecem uma por uma embaixo dele (src/js/depth-scroll.js).
            As cenas são desenhos de exemplo, com aria-hidden: para leitores de
            tela, quem conta a história são os textos.
-           Estilos em src/styles/caminho.css. -->
-      <ol class="caminho" role="list">
+           Estilos em src/styles/caminho.css.
+           data-historia: o link que vem para cá passa devagar (src/js/menu.js). -->
+      <ol class="caminho" id="caminho" role="list" data-historia>
         <li class="etapa">
           <div class="etapa__texto">
             <h2 class="etapa__titulo">Ele te pesquisa</h2>
