@@ -30,7 +30,7 @@
   color: var(--cor-carbono);
 }
 
-/* Variação: contorno, sem fundo ("Ver projetos") */
+/* Variação: contorno, sem fundo ("Descubra o site que te ajuda") */
 .botao--secundario {
   border-color: var(--cor-borda);
   background-color: transparent;
@@ -120,26 +120,6 @@
   font-size: var(--texto-medio);
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-/* ---------- Card (para quem é) ---------- */
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-3);
-  padding: clamp(var(--espaco-5), 3vw, var(--espaco-6));
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-card);
-  background-color: var(--cor-carbono); /* cobre os caracteres do fundo */
-}
-
-.card__numero {
-  color: var(--cor-lima);
-}
-
-.card p {
-  color: var(--cor-cinza);
 }
 
 /* ---------- Projeto (cards do portfólio) ---------- */

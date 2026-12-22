@@ -52,9 +52,8 @@
      Ficam em px só bordas, raios e o alvo mínimo de toque. */
 
   /* ---------- Raios (cantos arredondados) ---------- */
-  --raio-print: 12px;   /* prints do portfólio */
+  --raio-print: 12px;   /* prints do portfólio e site de exemplo */
   --raio-botao: 14px;   /* botões */
-  --raio-card: 16px;    /* cards */
   --raio-pilula: 999px; /* pílula "● agenda aberta" e botões redondos */
 
   /* ---------- Sombras ---------- */

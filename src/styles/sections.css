@@ -37,7 +37,6 @@ main > section:last-child {
   margin-top: var(--espaco-3);
 }
 
-.cards,
 .lista-numerada,
 .passos,
 .acordeao,
@@ -345,18 +344,8 @@ main > section:last-child {
   color: var(--cor-gelo);
 }
 
-/* ---------- 4. Para quem é ---------- */
-
-.cards {
-  display: grid;
-  gap: var(--espaco-4);
-}
-
-@media (min-width: 64rem) {
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* ---------- 4. Descubra o site que te ajuda ----------
+   Fica no descubra.css. */
 
 /* ---------- 5. O que está incluso e 7. Dúvidas ---------- */
 

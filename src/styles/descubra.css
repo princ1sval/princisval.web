@@ -62,6 +62,16 @@
   }
 }
 
+/* No celular o botão flutuante do WhatsApp cobriria as caixas: ele espera a
+   pessoa passar das perguntas, que já terminam num botão para o WhatsApp.
+   Quem põe e tira a classe com-descubra no <html> é o descubra.js. */
+@media (max-width: 47.99rem) {
+  .com-descubra .whatsapp-flutuante {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* ---------- Pergunta ---------- */
 
 .descubra__progresso {
@@ -371,6 +381,17 @@
     height: 11.5rem;
     overflow: hidden;
     border-bottom: 1px solid var(--cor-borda);
+    transition: height 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Antes da primeira resposta ela é mais baixa, para as caixas aparecerem logo */
+  .descubra__app:not([data-passo="3"]) .previa__janela--vazia {
+    height: 8.5rem;
+  }
+
+  .previa__janela--vazia .mini__abertura {
+    align-items: start;
+    padding-top: 0;
   }
 
   .descubra__app:not([data-passo="3"]) .descubra__aviso {
@@ -542,6 +563,40 @@
 .previa__busca.acesa .previa__busca-caixa {
   border-color: var(--cor-lima);
   box-shadow: 0 0 0 1px var(--cor-lima);
+}
+
+/* ---------- A moldura: uma janela de navegador ---------- */
+
+.previa__moldura {
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-print);
+  background-color: var(--cor-superficie);
+}
+
+.previa__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: 30px;
+  padding: 0 var(--espaco-3);
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-cinza);
+}
+
+/* Os três pontinhos: um círculo de verdade + duas cópias
+   feitas com box-shadow, deslocadas 14 px e 28 px para a direita */
+.previa__barra::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-right: 28px; /* reserva o espaço ocupado pelas duas cópias */
+  border-radius: 50%;
+  background-color: var(--cor-borda);
+  box-shadow:
+    14px 0 0 var(--cor-borda),
+    28px 0 0 var(--cor-borda);
 }
 
 /* ---------- O site de exemplo ----------

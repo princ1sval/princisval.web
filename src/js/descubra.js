@@ -154,7 +154,7 @@ function criarPrevia() {
     el('div', { class: 'previa__busca-dentro' }, el('div', { class: 'previa__busca-caixa' }, el('p', { class: 'previa__pesquisa' }, icone('lupa'), t.buscaNome), el('div', { class: 'previa__achado' }, t.buscaEndereco, t.buscaTitulo, t.buscaTexto), marcador())),
   )
   const flutuante = el('span', { class: 'mini__flutuante' }, icone('conversa'))
-  const moldura = el('div', { class: 'print previa__moldura' }, el('div', { class: 'print__barra mono' }, t.endereco), el('div', { class: 'mini' }, pagina, flutuante))
+  const moldura = el('div', { class: 'previa__moldura' }, el('div', { class: 'previa__barra mono' }, t.endereco), el('div', { class: 'mini' }, pagina, flutuante))
   const recado = el('div', { class: 'previa__recado' }, el('small', {}, 'a mensagem que chega para você'), t.mensagem)
 
   const trilho = el('div', { class: 'previa__trilho' }, entrada, partes.achar, moldura, recado)
@@ -514,4 +514,10 @@ export function iniciarDescubra() {
 
   campoNome.value = estado.nome
   desenhar()
+
+  // Avisa o CSS enquanto as perguntas estão no pé da tela, onde fica o botão
+  // flutuante do WhatsApp (a margem encolhe a área observada para essa faixa)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([alvo]) => document.documentElement.classList.toggle('com-descubra', alvo.isIntersecting), { rootMargin: '-85% 0px 0px' }).observe(raiz)
+  }
 }

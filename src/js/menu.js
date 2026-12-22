@@ -1,7 +1,7 @@
 // =========================================================
 // Menu: rolar até a seção em vez de pular
 // Vale para todo link da própria página (href="#alguma-coisa"):
-// os do menu, o logo, "Ver projetos" e os que vierem depois.
+// os do menu, o logo, o botão da abertura e os que vierem depois.
 //
 // Quem anima é o GSAP e não o scroll-behavior: smooth do CSS,
 // que atrapalha as partes que o ScrollTrigger prende na tela
