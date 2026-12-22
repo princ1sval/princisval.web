@@ -119,6 +119,27 @@ main > section:last-child {
 
 /* ---------- 1. Abertura ---------- */
 
+/* A esfera (esfera.js): atrás da moldura, que é um vidro escuro e deixa ver.
+   O tamanho e o lugar vêm do esfera.js. */
+.esfera {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.esfera--ativa {
+  visibility: visible;
+  animation: esfera-aparece 1.2s ease;
+}
+
+@keyframes esfera-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A moldura (moldura.js): uma janela de navegador atrás do texto da abertura,
    com o endereço sendo digitado. O moldura.js dá o tamanho (e a largura, no
    computador) e põe a classe --aberta; sem JavaScript, ela não aparece.
