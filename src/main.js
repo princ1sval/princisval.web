@@ -28,6 +28,7 @@ import { iniciarHero } from './js/hero.js'
 import { iniciarEsfera } from './js/ascii-sphere.js'
 import { iniciarProfundidade } from './js/depth-scroll.js'
 import { iniciarPortfolio } from './js/portfolio.js'
+import { iniciarMenu } from './js/menu.js'
 
 // 2. Título acendendo letra por letra (começa junto com o corte da tela)
 iniciarHero()
@@ -41,3 +42,6 @@ iniciarProfundidade()
 // 5. Portfólio: entrada, faixa que anda para o lado com a rolagem, setas e contador
 //    (depois da profundidade: o ScrollTrigger calcula na ordem em que foi criado)
 iniciarPortfolio()
+
+// 6. Links do menu: rolam até a seção em vez de pular
+iniciarMenu()

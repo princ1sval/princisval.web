@@ -159,6 +159,12 @@ summary {
   outline-offset: 3px;
 }
 
+/* A seção recebe o foco quando o menu leva até ela (menu.js), só para o Tab
+   continuar dali. Não é um botão, então não ganha contorno. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Quem pediu menos movimento no sistema não vê animações nem transições.
    Os efeitos das próximas etapas também vão respeitar isso. */
 @media (prefers-reduced-motion: reduce) {
