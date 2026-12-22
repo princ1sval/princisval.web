@@ -123,6 +123,21 @@ export function iniciarProfundidade() {
       },
       0,
     )
+    // A esfera vai com ela, como se estivesse presa atrás, e apaga no caminho
+    const esfera = cena.querySelector('.esfera')
+    const centro = (el) => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 })
+    linha.to(
+      esfera,
+      {
+        x: () => caminho.offsetLeft + centro(janela).x - centro(esfera).x,
+        y: () => caminho.offsetTop + centro(janela).y - alturaTopo() - centro(esfera).y,
+        scale: () => janela.offsetHeight / moldura.offsetHeight,
+        duration: MOLDURA,
+        ease: 'power1.inOut',
+      },
+      0,
+    )
+    linha.fromTo(esfera, { opacity: 1 }, { opacity: 0, duration: 0.55, immediateRender: false }, 0.05)
     linha.to(endereco, { opacity: 0, duration: 0.12 }, 0.12)
     linha.to(endereco, { opacity: 1, duration: 0.12 }, MOLDURA - 0.05)
 

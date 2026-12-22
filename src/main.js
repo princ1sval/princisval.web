@@ -28,6 +28,7 @@ import './styles/descubra.css' // descubra o site que te ajuda: perguntas e site
 //    o corte dela com introCortou(), do ./js/loader.js.
 import { iniciarHero } from './js/hero.js'
 import { iniciarMoldura } from './js/moldura.js'
+import { iniciarEsfera } from './js/esfera.js'
 import { iniciarProfundidade } from './js/depth-scroll.js'
 import { iniciarPortfolio } from './js/portfolio.js'
 import { iniciarDescubra } from './js/descubra.js'
@@ -40,6 +41,9 @@ iniciarHero()
 // 3. A moldura de navegador em volta da abertura (abre junto com o corte)
 //    (antes da profundidade, que usa o tamanho dela)
 iniciarMoldura()
+
+//    ...e a esfera girando atrás dela
+iniciarEsfera()
 
 // 4. Rolagem com profundidade: o título encolhe e o caminho do cliente aparece
 iniciarProfundidade()
