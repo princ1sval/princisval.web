@@ -67,7 +67,7 @@ const FUNDO_TOM_MAX = 4 // espalhados, usam só os tons mais apagados (0 a este)
 // A luz na borda dos cards: com o mouse em cima de um card, SÓ a borda reage
 // (o fundo em volta não acende) e ela acende inteira, contornando o card.
 // Perto do ponteiro o brilho é mais forte, para a luz "seguir" o mouse.
-const CARDS = '.card, .projeto__print, .print' // o que conta como card
+const CARDS = '.projeto__print, .previa__moldura' // o que conta como card
 const BORDA_AFASTA = 10 // px da borda até os caracteres (por fora do card)
 const BORDA_PASSO = 15 // px entre um caractere e o próximo, ao longo da borda
 const BORDA_BASE = 0.5 // brilho da borda longe do ponteiro (0 a 1)
