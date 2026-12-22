@@ -262,7 +262,7 @@ main > section:last-child {
   scroll-snap-align: start;
 }
 
-/* No desktop, larguras diferentes como no esboço (280 / 620 / 520 / 300 px) */
+/* No desktop, larguras diferentes como no esboço (280 / 620 / 520 / 300 / 580 px) */
 @media (min-width: 64rem) {
   .projeto:nth-child(1) {
     flex-basis: 17.5rem;
@@ -278,6 +278,10 @@ main > section:last-child {
 
   .projeto:nth-child(4) {
     flex-basis: 18.75rem;
+  }
+
+  .projeto:nth-child(5) {
+    flex-basis: 36.25rem;
   }
 
   .projeto__print {
