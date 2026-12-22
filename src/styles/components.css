@@ -142,68 +142,6 @@
   color: var(--cor-cinza);
 }
 
-/* ---------- Moldura de print (profundidade) ---------- */
-
-.print {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-print);
-  background-color: var(--cor-superficie);
-}
-
-.print--principal {
-  border-color: var(--cor-lima);
-  box-shadow: var(--sombra-print);
-}
-
-/* Barrinha de navegador no topo da moldura */
-.print__barra {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  min-height: 30px;
-  padding: 0 var(--espaco-3);
-  border-bottom: 1px solid var(--cor-borda);
-  color: var(--cor-cinza);
-}
-
-/* Os três pontinhos: um círculo de verdade + duas cópias
-   feitas com box-shadow, deslocadas 14 px e 28 px para a direita */
-.print__barra::before {
-  content: "";
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-right: 28px; /* reserva o espaço ocupado pelas duas cópias */
-  border-radius: 50%;
-  background-color: var(--cor-borda);
-  box-shadow:
-    14px 0 0 var(--cor-borda),
-    28px 0 0 var(--cor-borda);
-}
-
-.print__tela {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--espaco-3);
-  color: var(--cor-cinza);
-  text-align: center;
-}
-
-/* Print dentro da moldura: preenche a tela, cortando o que sobrar embaixo.
-   flex-basis 0 + min-height 0: quem manda no tamanho é a moldura */
-.print__img {
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: top;
-}
-
 /* ---------- Projeto (cards do portfólio) ---------- */
 
 .projeto {

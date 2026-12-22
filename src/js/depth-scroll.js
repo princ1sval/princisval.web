@@ -1,13 +1,15 @@
 // =========================================================
 // Rolagem com profundidade
-// No computador, a cena (abertura + prints) fica presa na tela
-// enquanto a pessoa rola: o título encolhe e sobe, o resto da
-// abertura some, a esfera faz o big bang e os prints vêm de longe, por
-// trás do título, como se estivessem se aproximando. Depois a
-// página volta a rolar normal.
-// No celular: sem prender a tela, os prints só crescem um pouco
+// No computador, a cena (abertura + caminho do cliente) fica presa
+// na tela enquanto a pessoa rola: o título encolhe e sobe, o resto
+// da abertura some, a esfera faz o big bang e o caminho se monta
+// embaixo do título, etapa por etapa: a busca no Google sendo
+// digitada, o site abrindo e a conversa chegando no WhatsApp.
+// Depois a página volta a rolar normal.
+// No celular: sem prender a tela, cada desenho só sobe um pouco
 // ao entrar na tela (mais leve e não "trava" o dedo).
-// Com movimento reduzido: nada, a página rola normal.
+// Com movimento reduzido: nada, a página rola normal e o caminho
+// já aparece montado.
 //
 // GSAP ScrollTrigger: "scrub" liga a animação à barra de rolagem
 // (rolou metade do trecho = animação na metade; rolou para cima,
@@ -22,16 +24,22 @@ import { esfera } from './ascii-sphere.js'
 gsap.registerPlugin(ScrollTrigger)
 
 // ---------- Ajustes: mude aqui ----------
-const DURACAO = 1.2 // quanto se rola com a cena presa, em alturas de tela (1.2 = 120%)
+const DURACAO = 2.1 // quanto se rola com a cena presa, em alturas de tela (2.1 = 210%)
 const SUAVE = 1.2 // segundos que a animação leva para alcançar a rolagem (0 = colada nela; mais = mais amortecida)
 const BIG_BANG = 2.4 // segundos que o big bang leva para tocar inteiro (junta, bolinha e explosão)
 const BIG_BANG_VOLTA = 1.4 // segundos para a esfera se refazer quando a pessoa volta ao topo
 const BIG_BANG_GATILHO = 40 // px de rolagem que disparam o big bang
 const TITULO_ESCALA = 0.55 // tamanho final do título
-const TITULO_TOPO = 0.1 // onde o título termina: fração da altura da tela, a partir do topo
-const PRINTS_ESCALA_INICIAL = 0.35 // os prints começam pequenos, "lá longe"
-const PRINTS_DESCE = 140 // px: e um pouco mais para baixo
-const PRINTS_ABRE = 6 // % que os prints laterais se afastam do centro ao chegar
+const TITULO_ALTURA = 0.1 // ...mas ele nunca passa desta fração da altura da tela (vale nas telas baixas)
+const TITULO_TOPO = 0.07 // onde o título termina: fração da altura da tela, a partir do topo
+const CHEGA = 'power2.out' // curva dos desenhos: chegam rápido e pousam devagar
+
+// Quando cada etapa do caminho começa, no tempo da animação (vai de 0 a FIM).
+// O título leva de 0 a 1 para encolher.
+const BUSCA = 0.25
+const SITE = 1.05
+const CONVERSA = 1.45
+const FIM = 2.25 // um respiro com tudo montado antes de a página voltar a rolar
 
 // Big bang da esfera: NÃO segue a rolagem px a px (aí a roda do mouse
 // "picota" a animação). A primeira rolada dispara e ele toca inteiro, no
@@ -54,10 +62,11 @@ export function iniciarProfundidade() {
   if (!cena) return
   const titulo = cena.querySelector('.abertura h1')
   const resto = cena.querySelectorAll('.abertura > :not(h1)') // pílula, rótulo, subtítulo, botões
-  const palco = cena.querySelector('.profundidade')
-  const [principal, esquerda, direita] = palco.querySelectorAll('.print')
+  const caminho = cena.querySelector('.caminho')
+  const parte = (seletor) => caminho.querySelectorAll(seletor)
   const topo = document.querySelector('.topo') // o menu, acima da cena
   const alturaTopo = () => (topo ? topo.offsetHeight : 0)
+  const escalaTitulo = () => Math.min(TITULO_ESCALA, (window.innerHeight * TITULO_ALTURA) / titulo.offsetHeight)
 
   const telas = gsap.matchMedia()
 
@@ -65,8 +74,9 @@ export function iniciarProfundidade() {
   telas.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
     cena.classList.add('cena--animada')
 
-    // Os prints começam pequenos, transparentes e mais baixos (e centralizados com -50%)
-    gsap.set(palco, { xPercent: -50, yPercent: -50 })
+    // A cena começa embaixo do menu: sobe o caminho essa altura, para ele
+    // ficar no lugar certo da tela quando o menu sair
+    gsap.set(caminho, { y: () => -alturaTopo() })
 
     // A animação começa já na primeira rolada (start: 0 = rolagem zero) e
     // termina depois de DURACAO alturas de tela. O menu fica fora da cena,
@@ -95,14 +105,14 @@ export function iniciarProfundidade() {
     linha.to(
       titulo,
       {
-        scale: TITULO_ESCALA,
+        scale: escalaTitulo,
         y: () => {
           // distância entre onde o título está e onde ele deve terminar.
           // offsetTop/offsetHeight ignoram a animação (a escala e o y), então a
           // conta dá certo mesmo se a janela mudar de tamanho no meio da rolagem
           const abertura = titulo.offsetParent
           const altura = titulo.offsetHeight
-          const alturaFinal = altura * TITULO_ESCALA
+          const alturaFinal = altura * escalaTitulo()
           // (a cena fica logo abaixo do menu, por isso soma a altura dele)
           const centroAgora = alturaTopo() + abertura.offsetTop + titulo.offsetTop + altura / 2
           const centroFinal = window.innerHeight * TITULO_TOPO + alturaFinal / 2
@@ -116,18 +126,33 @@ export function iniciarProfundidade() {
     // 3. Big bang: toca no tempo dele (ver ligarBigBang, lá embaixo)
     ligarBigBang()
 
-    // 4. Os prints chegam de longe, por trás do título
-    linha.fromTo(
-      palco,
-      { scale: PRINTS_ESCALA_INICIAL, y: PRINTS_DESCE, autoAlpha: 0 },
-      // termina subindo a altura do menu: com ele fora, os prints ficam centralizados na tela
-      { scale: 1, y: () => -alturaTopo(), autoAlpha: 1, duration: 1 },
-      0.15,
+    // 4. A linha que liga as etapas: chega em cada ponto junto com a etapa dele.
+    // Os pontos ficam a 28% e 79% da largura (as posições dos textos no caminho.css)
+    linha.from(caminho, { autoAlpha: 0, duration: 0.15 }, BUSCA - 0.05)
+    linha.fromTo(caminho, { '--andou': 0 }, { '--andou': 0.28, duration: SITE - BUSCA }, BUSCA + 0.05)
+    linha.to(caminho, { '--andou': 0.79, duration: CONVERSA - SITE }, SITE + 0.05)
+    linha.to(caminho, { '--andou': 1, duration: 0.4 }, CONVERSA + 0.05)
+
+    // 5. Etapa 1: a busca chega de baixo, a frase é digitada e o site é achado
+    linha.from(parte('.etapa:nth-child(1) .etapa__texto'), { autoAlpha: 0, duration: 0.15 }, BUSCA + 0.1)
+    linha.from(parte('.busca'), { y: 260, scale: 0.7, autoAlpha: 0, duration: 0.35, ease: CHEGA }, BUSCA)
+    linha.fromTo(parte('.busca__texto'), { '--digitado': '0%' }, { '--digitado': '100%', duration: 0.35 }, BUSCA + 0.25)
+    linha.from(parte('.busca__achado, .busca__outro'), { y: 14, autoAlpha: 0, duration: 0.12, stagger: 0.05 }, BUSCA + 0.6)
+
+    // 6. Etapa 2: o site abre, saindo de trás da busca
+    linha.from(parte('.etapa:nth-child(2) .etapa__texto'), { autoAlpha: 0, duration: 0.15 }, SITE + 0.05)
+    linha.from(parte('.janela'), { x: -320, scale: 0.7, autoAlpha: 0, duration: 0.4, ease: CHEGA }, SITE)
+
+    // 7. Etapa 3: o celular sobe e as mensagens chegam uma por uma
+    linha.from(parte('.etapa:nth-child(3) .etapa__texto'), { autoAlpha: 0, duration: 0.15 }, CONVERSA + 0.1)
+    linha.from(parte('.fone'), { y: 360, autoAlpha: 0, duration: 0.35, ease: CHEGA }, CONVERSA)
+    linha.from(
+      parte('.balao'),
+      { scale: 0.6, autoAlpha: 0, transformOrigin: (i) => (i === 1 ? 'right top' : 'left top'), duration: 0.1, stagger: 0.14 },
+      CONVERSA + 0.25,
     )
-    // os laterais se abrem um pouco para os lados, e o do centro chega por último
-    linha.fromTo(esquerda, { xPercent: PRINTS_ABRE }, { xPercent: 0, duration: 1 }, 0.15)
-    linha.fromTo(direita, { xPercent: -PRINTS_ABRE }, { xPercent: 0, duration: 1 }, 0.15)
-    linha.fromTo(principal, { scale: 0.85, y: 40 }, { scale: 1, y: 0, duration: 0.9 }, 0.3)
+
+    linha.set({}, {}, FIM) // estica a linha do tempo até o respiro do fim
 
     // Desfaz tudo se a tela mudar para celular (o matchMedia chama isto)
     return () => cena.classList.remove('cena--animada')
@@ -138,22 +163,20 @@ export function iniciarProfundidade() {
     // Big bang no celular: igual ao computador, toca no tempo dele
     ligarBigBang()
 
-    gsap.fromTo(
-      palco,
-      { scale: 0.86, y: 60, autoAlpha: 0.4 },
-      {
-        scale: 1,
-        y: 0,
-        autoAlpha: 1,
+    // Cada desenho sobe e aparece ao entrar na tela. Os textos ficam parados.
+    parte('.busca, .janela, .fone').forEach((desenho) => {
+      gsap.from(desenho, {
+        y: 60,
+        autoAlpha: 0,
         ease: 'none',
         scrollTrigger: {
-          trigger: palco,
-          start: 'top bottom', // quando o topo dos prints aparece embaixo da tela...
-          end: 'center center', // ...até o meio deles chegar no meio da tela
+          trigger: desenho,
+          start: 'top bottom', // quando o topo do desenho aparece embaixo da tela...
+          end: 'top 65%', // ...até ele subir um terço da tela
           scrub: SUAVE,
         },
-      },
-    )
+      })
+    })
   })
 
   // As medidas mudam quando as fontes carregam e a abertura termina de entrar:

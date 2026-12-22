@@ -137,8 +137,8 @@ main > section:last-child {
   z-index: 1;
 }
 
-/* A cena (abertura + prints) empilha: prints (1) → texto da abertura (2).
-   Assim os prints ficam atrás do título. */
+/* A cena (abertura + caminho) empilha: caminho (1) → texto da abertura (2).
+   Assim o caminho fica atrás do título. */
 .cena {
   position: relative;
   isolation: isolate;
@@ -153,7 +153,7 @@ main > section:last-child {
   padding-top: var(--espaco-8);
 }
 
-/* O texto da abertura fica na frente dos prints */
+/* O texto da abertura fica na frente do caminho */
 .abertura > * {
   position: relative;
   z-index: 2;
@@ -196,58 +196,13 @@ main > section:last-child {
   }
 }
 
-/* ---------- 2. Profundidade ---------- */
-
-/* Palco das 3 molduras. As posições são em %, então a
-   composição inteira encolhe junto com a tela. */
-.profundidade {
-  position: relative;
-  z-index: 1; /* atrás do texto da abertura */
-  width: min(62.5rem, 100% - 2 * var(--margem-lateral)); /* até 1000 px */
-  aspect-ratio: 4 / 3;
-  margin: var(--espaco-8) auto;
-}
-
-.profundidade .print {
-  position: absolute;
-  width: 38%;
-  height: 60%;
-}
-
-/* [PRINT PROJETO 1]: à esquerda, girado para trás */
-.profundidade .print:nth-child(2) {
-  top: 14%;
-  left: 4%;
-  transform: rotate(-4deg);
-}
-
-/* [PRINT PROJETO 2]: à direita, girado para a frente */
-.profundidade .print:nth-child(3) {
-  top: 8%;
-  right: 4%;
-  transform: rotate(5deg);
-}
-
-/* Print deste site: no centro, maior e por cima (z-index) */
-.profundidade .print--principal {
-  z-index: 1;
-  top: 30%;
-  left: 24%;
-  width: 52%;
-  height: 68%;
-}
-
-@media (min-width: 48rem) {
-  .profundidade {
-    aspect-ratio: 2 / 1;
-    margin-block: var(--espaco-9);
-  }
-}
+/* ---------- 2. O caminho do cliente ----------
+   Fica no caminho.css, porque os desenhos ocupam bastante espaço. */
 
 /* Cena animada (computador, com depth-scroll.js): a cena ocupa a tela
-   inteira e os prints ficam no meio dela, por trás do título.
-   Sem JavaScript ou com movimento reduzido, os prints ficam embaixo
-   da abertura, como antes. */
+   inteira e o caminho fica no meio dela, embaixo do título.
+   Sem JavaScript ou com movimento reduzido, ele fica embaixo da
+   abertura, já montado. */
 .cena--animada {
   height: 100vh;
   height: 100svh;
@@ -255,15 +210,6 @@ main > section:last-child {
 
 .cena--animada .abertura {
   border-bottom: 0;
-}
-
-.cena--animada .profundidade {
-  position: absolute;
-  top: 56%;
-  left: 50%;
-  width: min(62.5rem, 100% - 2 * var(--margem-lateral), 120svh); /* em telas baixas, encolhe para caber */
-  margin: 0;
-  /* a posição no meio (-50%) fica com o GSAP, junto com a escala */
 }
 
 /* ---------- 3. Portfólio ---------- */

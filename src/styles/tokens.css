@@ -52,14 +52,14 @@
      Ficam em px só bordas, raios e o alvo mínimo de toque. */
 
   /* ---------- Raios (cantos arredondados) ---------- */
-  --raio-print: 12px;   /* molduras dos prints */
+  --raio-print: 12px;   /* prints do portfólio */
   --raio-botao: 14px;   /* botões */
   --raio-card: 16px;    /* cards */
   --raio-pilula: 999px; /* pílula "● agenda aberta" e botões redondos */
 
   /* ---------- Sombras ---------- */
   --sombra-flutuante: 0 8px 24px rgb(0 0 0 / 0.45); /* botão do WhatsApp */
-  --sombra-print: 0 30px 80px rgb(0 0 0 / 0.6);     /* print principal da profundidade */
+  --sombra-cena: 0 30px 80px rgb(0 0 0 / 0.55);     /* busca, site e celular do caminho do cliente */
 
   /* ---------- Layout ---------- */
   --grade: 4.5rem;                             /* 72 px: tamanho de cada quadrado da grade */

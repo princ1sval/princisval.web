@@ -19,6 +19,7 @@ import './styles/tokens.css' // variáveis da marca
 import './styles/base.css' // reset, tipografia, grade de fundo
 import './styles/components.css' // botões, pílula, cards, botão flutuante
 import './styles/sections.css' // estilos de cada seção
+import './styles/caminho.css' // o caminho do cliente: busca, site e WhatsApp
 
 // ---------- Efeitos ----------
 // 1. Tela de carregamento: roda direto do index.html (precisa estar na
@@ -36,7 +37,7 @@ iniciarHero()
 // 3. Esfera de caracteres ao fundo da abertura (aparece junto com o corte)
 iniciarEsfera()
 
-// 4. Rolagem com profundidade: o título encolhe e os prints se aproximam
+// 4. Rolagem com profundidade: o título encolhe e o caminho do cliente aparece
 iniciarProfundidade()
 
 // 5. Portfólio: entrada, faixa que anda para o lado com a rolagem, setas e contador
