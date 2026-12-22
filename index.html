@@ -282,7 +282,7 @@
             "image": "https://princisval.com.br/compartilhar.png",
             "logo": "https://princisval.com.br/favicon.svg",
             "telephone": "+55 32 99821-4961",
-            "email": "princ1sval.dev@outlook.com",
+            "email": "web.principio@gmail.com",
             "priceRange": "A partir de R$ 350",
             "address": {
               "@type": "PostalAddress",
@@ -295,7 +295,7 @@
               "name": "João Pedro Princisval"
             },
             "sameAs": [
-              "https://www.instagram.com/princisval.web/"
+              "https://www.instagram.com/principio.web/"
             ],
             "knowsAbout": [
               "Criação de sites",
@@ -748,10 +748,18 @@
       </nav>
     </header>
 
+    <!-- Aviso de rolar: faixa fixa no pé da primeira tela, que some quando a pessoa
+         começa a rolar (src/js/aviso-rolar.js). O clique leva até o fim do caminho
+         do cliente, passando pelas etapas. -->
+    <a class="aviso-rolar" href="#caminho" data-intro-entrada="ultimo">
+      Veja como um site traz cliente
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+    </a>
+
     <main>
-      <!-- Cena: a abertura e os prints juntos. No computador, o depth-scroll.js
-           prende a cena na tela ao rolar: o título encolhe e sobe e os prints
-           se aproximam por trás dele. -->
+      <!-- Cena: a abertura e o caminho do cliente juntos. No computador, o
+           depth-scroll.js prende a cena na tela ao rolar: o título encolhe e
+           sobe e as etapas do caminho aparecem embaixo dele. -->
       <div class="cena">
       <!-- ================= 1. ABERTURA =================
            data-intro-entrada: entra subindo logo depois da tela de carregamento,
@@ -769,25 +777,77 @@
         </div>
       </section>
 
-      <!-- ================= 2. PROFUNDIDADE =================
-           Bloco decorativo: o título da abertura encolhe ao rolar e estes
-           prints aparecem por trás (src/js/depth-scroll.js). Não traz conteúdo novo
-           (os projetos estão no portfólio), por isso fica escondido dos
-           leitores de tela com aria-hidden. -->
-      <div class="profundidade" aria-hidden="true">
-        <div class="print print--principal">
-          <div class="print__barra mono">princisval.com.br</div>
-          <img class="print__img" src="/src/assets/img/projetos/principio-web.webp" width="1280" height="800" alt="" decoding="async" />
-        </div>
-        <div class="print">
-          <div class="print__barra"></div>
-          <img class="print__img" src="/src/assets/img/projetos/cec-informa.webp" width="1080" height="660" alt="" decoding="async" />
-        </div>
-        <div class="print">
-          <div class="print__barra"></div>
-          <img class="print__img" src="/src/assets/img/projetos/escola-tecnica.webp" width="1200" height="900" alt="" decoding="async" />
-        </div>
-      </div>
+      <!-- ================= 2. O CAMINHO DO CLIENTE =================
+           Como um site traz cliente, em três etapas: a pessoa pesquisa, vê o
+           site e chama. No computador, o título da abertura encolhe ao rolar e
+           as etapas aparecem uma por uma embaixo dele (src/js/depth-scroll.js).
+           As cenas são desenhos de exemplo, com aria-hidden: para leitores de
+           tela, quem conta a história são os textos.
+           Estilos em src/styles/caminho.css.
+           data-historia: o link que vem para cá passa devagar (src/js/menu.js). -->
+      <ol class="caminho" id="caminho" role="list" data-historia>
+        <li class="etapa">
+          <div class="etapa__texto">
+            <h2 class="etapa__titulo">Ele te pesquisa</h2>
+            <p>Antes de falar com você, seu cliente procura no Google.</p>
+          </div>
+          <div class="busca" aria-hidden="true">
+            <div class="busca__caixa">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+              <span class="busca__texto"><span>psicóloga em muriaé</span></span>
+            </div>
+            <div class="busca__achado">seunegocio.com.br <b>Seu negócio</b> Atendimento presencial e online, com hora marcada.</div>
+            <div class="busca__outro"><i></i><i></i><i></i></div>
+            <div class="busca__outro"><i></i><i></i><i></i></div>
+          </div>
+        </li>
+
+        <li class="etapa">
+          <div class="etapa__texto">
+            <h2 class="etapa__titulo">Vê seu site e confia</h2>
+            <p>Quem você é, o que faz e como funciona, tudo no mesmo lugar.</p>
+          </div>
+          <div class="janela" aria-hidden="true">
+            <div class="janela__barra mono">seunegocio.com.br</div>
+            <div class="janela__site">
+              <div class="janela__menu"><b>Seu negócio</b><i></i><i></i><i></i></div>
+              <p class="janela__titulo">Terapia para quem cuida de todo mundo, menos de si.</p>
+              <p class="janela__apoio">Atendimento presencial e online, com hora marcada.</p>
+              <span class="janela__botao">Marcar pelo WhatsApp</span>
+              <!-- Uma poltrona de consultório, com sol na janela e uma planta -->
+              <svg class="janela__desenho" width="360" height="400" viewBox="0 0 360 400" fill="none">
+                <path d="M40 400V170C40 88 104 30 180 30s140 58 140 140v230z" fill="#C9DDD2" />
+                <circle cx="238" cy="120" r="34" fill="#F6C65B" />
+                <path d="M96 262c0-26 18-44 44-44h84c26 0 44 18 44 44v52H96z" fill="#1F5A4C" />
+                <path d="M74 286c0-13 10-22 22-22s22 9 22 22v36h128v-36c0-13 10-22 22-22s22 9 22 22v64c0 10-8 18-18 18H92c-10 0-18-8-18-18z" fill="#2C7563" />
+                <path d="M104 368l-8 32M260 368l8 32" stroke="#17443A" stroke-width="9" stroke-linecap="round" />
+                <rect x="150" y="252" width="64" height="58" rx="10" transform="rotate(-9 182 281)" fill="#E9F1EC" />
+                <path d="M318 400v-90" stroke="#17443A" stroke-width="6" />
+                <path d="M318 330c-30-6-38-30-34-52 24 4 38 22 34 52zM318 312c26-8 34-30 28-52-22 8-34 26-28 52z" fill="#1F5A4C" />
+              </svg>
+            </div>
+          </div>
+        </li>
+
+        <li class="etapa">
+          <div class="etapa__texto">
+            <h2 class="etapa__titulo">Te chama no WhatsApp</h2>
+            <p>A conversa já começa com ele sabendo o que quer.</p>
+          </div>
+          <div class="fone" aria-hidden="true">
+            <div class="fone__topo">
+              <svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#3A4A44" /><circle cx="21" cy="16" r="7" fill="#9FB0A9" /><path d="M7.5 37a14 14 0 0 1 27 0 21 21 0 0 1-27 0z" fill="#9FB0A9" /></svg>
+              <div><b>Cliente novo</b><span>online</span></div>
+            </div>
+            <div class="fone__conversa">
+              <p class="balao">Oi! Vi seu site e quero marcar um horário.<small>14:32</small></p>
+              <p class="balao balao--seu">Oi! Claro. Quinta às 15h fica bom?<small>14:33</small></p>
+              <p class="balao">Perfeito, combinado!<small>14:33</small></p>
+            </div>
+            <div class="fone__escrever">Mensagem</div>
+          </div>
+        </li>
+      </ol>
       </div>
       <!-- fim da cena -->
 
@@ -799,7 +859,7 @@
             <h2 id="portfolio-titulo">Sites que já estão <span class="destaque">no ar.</span></h2>
           </div>
           <div class="portfolio__controles">
-            <p class="portfolio__contador mono">01 / 04</p>
+            <p class="portfolio__contador mono">01 / 05</p>
             <button class="botao-redondo" type="button" aria-label="Projeto anterior"><span aria-hidden="true">←</span></button>
             <button class="botao-redondo" type="button" aria-label="Próximo projeto"><span aria-hidden="true">→</span></button>
           </div>
@@ -826,6 +886,11 @@
             <a class="projeto__print" href="https://psico-web.jp-princisval.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir Maria Luiza, psicóloga em outra aba"><img src="/src/assets/img/projetos/maria-luiza.webp" width="624" height="800" alt="Tela de abertura do site, com o nome Maria Luiza e um beija-flor" loading="lazy" decoding="async" /></a>
             <p class="projeto__info mono"><span aria-hidden="true">04 · </span>psicologia</p>
             <h3 class="projeto__nome">Maria Luiza, psicóloga</h3>
+          </li>
+          <li class="projeto">
+            <a class="projeto__print" href="https://atelie-web.jp-princisval.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir Malu Mandalas em outra aba"><picture><source media="(max-width: 63.99rem)" srcset="/src/assets/img/projetos/malu-mandalas-celular.webp" /><img src="/src/assets/img/projetos/malu-mandalas.webp" width="1280" height="800" alt="Abertura do site do ateliê, com uma mandala de sol e lua" loading="lazy" decoding="async" /></picture></a>
+            <p class="projeto__info mono"><span aria-hidden="true">05 · </span>artesanato</p>
+            <h3 class="projeto__nome">Malu Mandalas</h3>
           </li>
         </ol>
       </section>
@@ -936,9 +1001,9 @@
         <a class="botao" href="https://wa.me/5532998214961?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20o%20site%20da%20Princ%C3%ADpio%20Web%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true">→</span></a>
         <ul class="contato__links mono" role="list">
           <li>princisval.com.br</li>
-          <li><a href="https://www.instagram.com/princisval.web/" target="_blank" rel="noopener">@princisval.web</a></li>
+          <li><a href="https://www.instagram.com/principio.web/" target="_blank" rel="noopener">@principio.web</a></li>
           <!-- mailto: abre o aplicativo de e-mail já com o endereço preenchido -->
-          <li><a href="mailto:princ1sval.dev@outlook.com">princ1sval.dev@outlook.com</a></li>
+          <li><a href="mailto:web.principio@gmail.com">web.principio@gmail.com</a></li>
         </ul>
       </section>
     </main>

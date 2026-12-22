@@ -17,8 +17,9 @@ import '@fontsource/jetbrains-mono/500.css' // símbolo <P/> do logo
 // A ordem importa: cada arquivo usa o que veio antes.
 import './styles/tokens.css' // variáveis da marca
 import './styles/base.css' // reset, tipografia, grade de fundo
-import './styles/components.css' // botões, pílula, cards, botão flutuante
+import './styles/components.css' // botões, pílula, cards, botão flutuante, aviso de rolar
 import './styles/sections.css' // estilos de cada seção
+import './styles/caminho.css' // o caminho do cliente: busca, site e WhatsApp
 
 // ---------- Efeitos ----------
 // 1. Tela de carregamento: roda direto do index.html (precisa estar na
@@ -28,6 +29,8 @@ import { iniciarHero } from './js/hero.js'
 import { iniciarEsfera } from './js/ascii-sphere.js'
 import { iniciarProfundidade } from './js/depth-scroll.js'
 import { iniciarPortfolio } from './js/portfolio.js'
+import { iniciarMenu } from './js/menu.js'
+import { iniciarAvisoRolar } from './js/aviso-rolar.js'
 
 // 2. Título acendendo letra por letra (começa junto com o corte da tela)
 iniciarHero()
@@ -35,9 +38,15 @@ iniciarHero()
 // 3. Esfera de caracteres ao fundo da abertura (aparece junto com o corte)
 iniciarEsfera()
 
-// 4. Rolagem com profundidade: o título encolhe e os prints se aproximam
+// 4. Rolagem com profundidade: o título encolhe e o caminho do cliente aparece
 iniciarProfundidade()
 
 // 5. Portfólio: entrada, faixa que anda para o lado com a rolagem, setas e contador
 //    (depois da profundidade: o ScrollTrigger calcula na ordem em que foi criado)
 iniciarPortfolio()
+
+// 6. Links do menu: rolam até a seção em vez de pular
+iniciarMenu()
+
+// 7. Aviso de rolar: a faixa no pé da primeira tela
+iniciarAvisoRolar()
