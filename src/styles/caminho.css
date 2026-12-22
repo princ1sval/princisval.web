@@ -1,0 +1,463 @@
+/* =========================================================
+   O caminho do cliente: pesquisa no Google → site → WhatsApp
+   Aparece ao rolar depois da abertura (quem anima é o
+   depth-scroll.js). As três cenas são desenhos em HTML e CSS,
+   sem imagem para baixar: o "Seu negócio" é um exemplo.
+
+   Celular: cada etapa com o texto em cima e a cena embaixo.
+   Computador: as três cenas lado a lado, ligadas por uma linha.
+   ========================================================= */
+
+.caminho {
+  /* A unidade dos desenhos: tudo dentro deles é um múltiplo de --u.
+     No celular, 1rem. No computador, acompanha o tamanho da janela
+     (ver o @media lá embaixo), então a composição cresce e encolhe inteira. */
+  --u: 1rem;
+
+  /* Cores dos desenhos. Não são da marca: imitam o site de um cliente e
+     o WhatsApp, por isso ficam aqui e não no tokens.css */
+  --site-fundo: #F1F6F3;
+  --site-texto: #17443A;
+  --site-apoio: #3F6156;
+  --busca-link: #1A3FB0;
+  --busca-vazio: #E1E7E4;
+  --fone-fundo: #0B1512;
+  --fone-barra: #17211E;
+  --fone-borda: #232929;
+  --fone-apoio: #8FA099;
+  --fone-dele: #22302B;
+  --fone-seu: #0D5C47;
+
+  display: grid;
+  gap: var(--espaco-8);
+  padding: var(--espaco-7) var(--margem-lateral) var(--espaco-8);
+}
+
+.etapa {
+  display: grid;
+  gap: var(--espaco-5);
+}
+
+.etapa__titulo {
+  font-size: max(1.5rem, calc(var(--u) * 1.7));
+  letter-spacing: -0.02em;
+}
+
+.etapa__texto p {
+  margin-top: var(--espaco-2);
+  color: var(--cor-cinza);
+  font-size: max(var(--texto-base), calc(var(--u) * 1.06));
+  line-height: 1.45;
+}
+
+/* ---------- 1. A busca ---------- */
+
+.busca {
+  padding: calc(var(--u) * 1.25);
+  border-radius: var(--u);
+  background-color: #FFFFFF;
+  color: var(--cor-carbono);
+  box-shadow: var(--sombra-cena);
+}
+
+.busca__caixa {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.75);
+  height: calc(var(--u) * 3.25);
+  padding: 0 calc(var(--u) * 1.1);
+  border: 1px solid #CFD6D3;
+  border-radius: var(--raio-pilula);
+  font-size: calc(var(--u) * 1.2);
+}
+
+.busca__caixa svg {
+  flex: none;
+  width: calc(var(--u) * 1.4);
+  height: auto;
+  color: var(--cor-cinza-texto);
+}
+
+/* A frase sendo digitada: --digitado vai de 0% a 100% (depth-scroll.js).
+   Ele recorta o texto e leva o cursor junto. */
+.busca__texto {
+  --digitado: 100%;
+  position: relative;
+  white-space: nowrap;
+}
+
+.busca__texto span {
+  display: inline-block;
+  clip-path: inset(0 calc(100% - var(--digitado)) 0 0);
+}
+
+.busca__texto::after {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  bottom: 0.1em;
+  left: calc(var(--digitado) + 2px);
+  width: 2px;
+  background-color: currentColor;
+}
+
+/* O seu site no resultado, com o lima de marca-texto */
+.busca__achado {
+  display: grid;
+  gap: calc(var(--u) * 0.2);
+  margin-top: var(--u);
+  padding: calc(var(--u) * 0.9) var(--u);
+  border: 2px solid var(--cor-lima);
+  border-radius: calc(var(--u) * 0.75);
+  background-color: #EEFBC6;
+  color: var(--cor-cinza-texto);
+  font-size: calc(var(--u) * 0.97);
+  line-height: 1.4;
+}
+
+.busca__achado b {
+  color: var(--busca-link);
+  font-size: calc(var(--u) * 1.3);
+  font-weight: 600;
+}
+
+/* Os outros resultados: só barrinhas cinzas */
+.busca__outro {
+  display: grid;
+  gap: calc(var(--u) * 0.55);
+  padding: calc(var(--u) * 1.15) var(--u) 0;
+}
+
+.busca__outro i {
+  width: 90%;
+  height: calc(var(--u) * 0.6);
+  border-radius: var(--raio-pilula);
+  background-color: var(--busca-vazio);
+}
+
+.busca__outro i:nth-child(1) {
+  width: 30%;
+}
+
+.busca__outro i:nth-child(2) {
+  width: 62%;
+}
+
+/* ---------- 2. O site ---------- */
+
+.janela {
+  overflow: hidden;
+  border-radius: var(--u);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-cena);
+}
+
+.janela__barra {
+  display: flex;
+  align-items: center;
+  height: calc(var(--u) * 2.25);
+  padding: 0 var(--u);
+  color: var(--cor-cinza);
+  font-size: calc(var(--u) * 0.94);
+}
+
+/* Os três pontinhos: um círculo + duas cópias feitas com box-shadow */
+.janela__barra::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 0.5);
+  height: calc(var(--u) * 0.5);
+  margin-right: calc(var(--u) * 2.6); /* o espaço das duas cópias */
+  border-radius: 50%;
+  background-color: var(--cor-borda);
+  box-shadow:
+    calc(var(--u) * 0.9) 0 0 var(--cor-borda),
+    calc(var(--u) * 1.8) 0 0 var(--cor-borda);
+}
+
+.janela__site {
+  position: relative;
+  padding: calc(var(--u) * 1.3) calc(var(--u) * 1.4) 0;
+  background-color: var(--site-fundo);
+  color: var(--site-texto);
+}
+
+.janela__menu {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.2);
+  font: 600 calc(var(--u) * 1.2) / 1.2 var(--fonte-titulo);
+}
+
+.janela__menu b {
+  margin-right: auto;
+  font-weight: inherit;
+}
+
+.janela__menu i {
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 0.5);
+  border-radius: var(--raio-pilula);
+  background-color: #BCD0C6;
+}
+
+.janela__titulo {
+  margin-top: calc(var(--u) * 2);
+  font: 600 calc(var(--u) * 1.85) / 1.08 var(--fonte-titulo);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.janela__apoio {
+  margin-top: var(--u);
+  color: var(--site-apoio);
+  font-size: calc(var(--u) * 1.12);
+}
+
+.janela__botao {
+  display: inline-block;
+  margin-top: calc(var(--u) * 1.5);
+  padding: calc(var(--u) * 0.85) calc(var(--u) * 1.5);
+  border-radius: var(--raio-pilula);
+  background-color: var(--site-texto);
+  color: #FFFFFF;
+  font-size: calc(var(--u) * 1.06);
+  font-weight: 600;
+}
+
+.janela__desenho {
+  width: min(78%, var(--u) * 18);
+  height: auto;
+  margin: var(--u) auto 0;
+}
+
+/* ---------- 3. A conversa ---------- */
+
+.fone {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  overflow: hidden;
+  width: min(100%, var(--u) * 21.7);
+  height: calc(var(--u) * 28);
+  border: calc(var(--u) * 0.44) solid var(--fone-borda);
+  border-radius: calc(var(--u) * 2.5);
+  background-color: var(--fone-fundo);
+  color: var(--cor-gelo);
+  box-shadow: var(--sombra-cena);
+}
+
+.fone__topo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.75);
+  padding: calc(var(--u) * 1.35) calc(var(--u) * 1.1) calc(var(--u) * 0.9);
+  background-color: var(--fone-barra);
+  font-size: calc(var(--u) * 0.88);
+  line-height: 1.3;
+}
+
+.fone__topo svg {
+  flex: none;
+  width: calc(var(--u) * 2.6);
+  height: auto;
+}
+
+.fone__topo b {
+  display: block;
+  font-size: calc(var(--u) * 1.06);
+  font-weight: 600;
+}
+
+.fone__topo span {
+  color: var(--fone-apoio);
+}
+
+.fone__conversa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.75);
+  padding: calc(var(--u) * 1.25) calc(var(--u) * 0.9);
+}
+
+.balao {
+  --canto: calc(var(--u) * 0.25);
+  align-self: flex-start;
+  max-width: 86%;
+  padding: calc(var(--u) * 0.7) calc(var(--u) * 0.9);
+  border-radius: var(--u);
+  border-top-left-radius: var(--canto);
+  background-color: var(--fone-dele);
+  font-size: calc(var(--u) * 1.06);
+  line-height: 1.38;
+}
+
+.balao--seu {
+  align-self: flex-end;
+  border-top-left-radius: var(--u);
+  border-top-right-radius: var(--canto);
+  background-color: var(--fone-seu);
+}
+
+.balao small {
+  display: block;
+  margin-top: calc(var(--u) * 0.2);
+  font-size: calc(var(--u) * 0.78);
+  text-align: right;
+  opacity: 0.65;
+}
+
+.fone__escrever {
+  margin: 0 calc(var(--u) * 0.9) calc(var(--u) * 1.1);
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 1.1);
+  border-radius: var(--raio-pilula);
+  background-color: var(--fone-barra);
+  color: var(--fone-apoio);
+  font-size: calc(var(--u) * 0.94);
+}
+
+/* ---------- Computador: as três cenas lado a lado ---------- */
+
+@media (min-width: 64rem) {
+  .caminho {
+    /* 16 px numa tela de 1920 x 912. Encolhe pelo lado que apertar primeiro
+       (largura ou altura), para a composição caber inteira na janela */
+    --u: min(100vw / 120, 100svh / 57);
+    --linha: 34.5; /* altura da linha que liga as etapas, em --u */
+
+    position: relative;
+    display: block;
+    width: calc(var(--u) * 103.6);
+    height: calc(var(--u) * 41.5);
+    margin: var(--espaco-8) auto var(--espaco-9);
+    padding: 0;
+  }
+
+  /* As etapas "somem" da conta: textos e cenas se posicionam direto no .caminho */
+  .etapa {
+    display: contents;
+  }
+
+  .etapa__texto,
+  .busca,
+  .janela,
+  .fone {
+    position: absolute;
+  }
+
+  .busca {
+    z-index: 1;
+    top: calc(var(--u) * 3.5);
+    left: 0;
+    width: calc(var(--u) * 31.25);
+    height: calc(var(--u) * 25);
+  }
+
+  .janela {
+    top: var(--u);
+    left: calc(var(--u) * 28.75);
+    width: calc(var(--u) * 55.6);
+    height: calc(var(--u) * 30);
+  }
+
+  .fone {
+    z-index: 2;
+    top: 0;
+    right: 0;
+    width: calc(var(--u) * 21.7);
+    height: calc(var(--u) * 32);
+  }
+
+  /* Os recuos dos lados são as partes que a busca e o celular cobrem */
+  .janela__site {
+    height: 100%;
+    padding: calc(var(--u) * 1.5) calc(var(--u) * 3.75) 0 calc(var(--u) * 4.6);
+  }
+
+  .janela__menu {
+    gap: calc(var(--u) * 1.6);
+  }
+
+  .janela__menu i {
+    width: calc(var(--u) * 3.6);
+  }
+
+  .janela__titulo {
+    width: calc(var(--u) * 26);
+    margin-top: calc(var(--u) * 3.2);
+    font-size: calc(var(--u) * 2.5);
+  }
+
+  .janela__apoio {
+    width: calc(var(--u) * 22);
+  }
+
+  .janela__desenho {
+    position: absolute;
+    right: calc(var(--u) * 3.5);
+    bottom: calc(var(--u) * 2.25); /* a altura da barra, que empurra o site para baixo */
+    width: calc(var(--u) * 20.6);
+    margin: 0;
+  }
+
+  /* A linha: um trilho cinza e, por cima, o lima que avança com a rolagem.
+     --andou vai de 0 a 1 (depth-scroll.js) */
+  .caminho::before,
+  .caminho::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--u) * var(--linha));
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--cor-borda);
+  }
+
+  .caminho::after {
+    z-index: 3;
+    background-color: var(--cor-lima);
+    transform: scaleX(var(--andou, 1));
+    transform-origin: left;
+  }
+
+  .etapa__texto {
+    z-index: 3; /* na frente da sombra do celular, que escurecia o texto */
+    top: calc(var(--u) * var(--linha));
+    width: calc(var(--u) * 26);
+    padding-top: calc(var(--u) * 1.6);
+  }
+
+  /* O ponto de cada etapa em cima da linha */
+  .etapa__texto::before {
+    content: "";
+    position: absolute;
+    top: calc(1px - var(--u) * 0.375); /* centrado na linha de 2 px */
+    left: 0;
+    width: calc(var(--u) * 0.75);
+    height: calc(var(--u) * 0.75);
+    border-radius: 50%;
+    background-color: var(--cor-lima);
+  }
+
+  .etapa:nth-child(2) .etapa__texto {
+    left: calc(var(--u) * 28.75);
+    width: calc(var(--u) * 34);
+  }
+
+  .etapa:nth-child(3) .etapa__texto {
+    left: calc(var(--u) * 81.9);
+    width: calc(var(--u) * 21.7);
+  }
+
+  /* Cena animada: o caminho fica embaixo do título, no meio do que sobra da tela
+     (59,5% da altura da janela menos metade da altura dele). O depth-scroll.js
+     desconta a altura do menu. */
+  .cena--animada .caminho {
+    position: absolute;
+    z-index: 1; /* atrás do texto da abertura */
+    top: calc(59.5svh - var(--u) * 20.75);
+    left: 50%;
+    margin: 0 0 0 calc(var(--u) * -51.8);
+  }
+}

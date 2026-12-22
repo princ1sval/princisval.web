@@ -52,14 +52,14 @@
      Ficam em px só bordas, raios e o alvo mínimo de toque. */
 
   /* ---------- Raios (cantos arredondados) ---------- */
-  --raio-print: 12px;   /* molduras dos prints */
+  --raio-print: 12px;   /* prints do portfólio */
   --raio-botao: 14px;   /* botões */
   --raio-card: 16px;    /* cards */
   --raio-pilula: 999px; /* pílula "● agenda aberta" e botões redondos */
 
   /* ---------- Sombras ---------- */
   --sombra-flutuante: 0 8px 24px rgb(0 0 0 / 0.45); /* botão do WhatsApp */
-  --sombra-print: 0 30px 80px rgb(0 0 0 / 0.6);     /* print principal da profundidade */
+  --sombra-cena: 0 30px 80px rgb(0 0 0 / 0.55);     /* busca, site e celular do caminho do cliente */
 
   /* ---------- Layout ---------- */
   --grade: 4.5rem;                             /* 72 px: tamanho de cada quadrado da grade */
@@ -73,6 +73,7 @@
   --largura-max: 75rem;                        /* 1200 px: largura máxima do conteúdo */
   --margem-lateral: clamp(1.25rem, 4vw, 2rem); /* 20 px no celular → 32 px */
   --alvo-toque: 44px;                          /* tamanho mínimo de botões e links tocáveis */
+  --aviso-altura: 3.25rem;                     /* 52 px: faixa do aviso de rolar */
 
   /* Recuo lateral que centraliza o conteúdo em até 1200 px sem <div> extra:
      o maior entre a margem mínima e "metade do que sobra da tela".
@@ -91,5 +92,6 @@
     --texto-base: 1.1875rem;                      /* 15,2 px */
     --texto-mono: 1rem;                           /* 12,8 px, // comentários */
     --texto-nav: 1.0625rem;                       /* 13,6 px */
+    --aviso-altura: 4.6875rem;                    /* 60 px: faixa do aviso de rolar */
   }
 }
