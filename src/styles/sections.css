@@ -20,9 +20,8 @@ main section,
   padding-inline: var(--recuo-lateral);
 }
 
-/* Todas as seções são transparentes: a grade e os caracteres da esfera
-   (espalhados depois do big bang) aparecem no site inteiro. Os cards têm
-   fundo próprio, então nada aparece dentro deles. */
+/* Todas as seções são transparentes: a grade do fundo aparece no site
+   inteiro. Os cards têm fundo próprio, então ela não aparece dentro deles. */
 main section {
   padding-block: var(--espaco-8);
   border-bottom: 1px solid var(--cor-grade);
@@ -120,26 +119,113 @@ main > section:last-child {
 
 /* ---------- 1. Abertura ---------- */
 
-/* Esfera de caracteres (ascii-sphere.js): canvas fixo que cobre a tela,
-   atrás de TUDO (z-index -1: abaixo até do conteúdo comum das seções,
-   acima só da grade do fundo). As seções de fundo liso a cobrem; as de
-   grade (abertura, incluso, contato) deixam ver.
-   pointer-events: none deixa os cliques passarem.
-   Começa invisível e aparece junto com a abertura. */
-.esfera {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  max-width: none;
+/* A moldura (moldura.js): uma janela de navegador atrás do texto da abertura,
+   com o endereço sendo digitado. O moldura.js dá o tamanho (e a largura, no
+   computador) e põe a classe --aberta; sem JavaScript, ela não aparece.
+   Celular: encosta quase nas bordas da tela e se desfaz embaixo. */
+.moldura {
+  --barra: 2.375rem; /* 38 px */
+
+  position: absolute;
+  z-index: 0; /* atrás do caminho e do texto */
+  top: 0;
+  left: var(--espaco-2);
+  right: var(--espaco-2);
+  overflow: hidden;
+  border: 1px solid var(--cor-moldura-linha);
+  border-radius: 18px;
+  background-color: var(--cor-moldura);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s ease;
+  visibility: hidden;
 }
 
-.esfera--ativa {
-  opacity: 1;
+/* Abre de cima para baixo, junto com a abertura */
+.moldura--aberta {
+  visibility: visible;
+  animation: moldura-abre 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes moldura-abre {
+  from {
+    clip-path: inset(0 0 100% 0 round 18px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .moldura {
+    border-bottom: 0;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+}
+
+.moldura__barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  height: var(--barra);
+  padding-inline: var(--espaco-4);
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+}
+
+/* Os três pontinhos */
+.moldura__barra i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--cor-borda);
+}
+
+.moldura__endereco {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  width: min(21rem, 62%);
+  height: calc(var(--barra) * 0.68);
+  margin: auto;
+  padding-inline: 0.875rem;
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-carbono);
+  color: var(--cor-gelo);
+  white-space: nowrap;
+}
+
+.moldura__endereco svg {
+  flex: none;
+  color: var(--cor-lima);
+}
+
+/* O cursor de texto */
+.moldura__texto::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background-color: var(--cor-lima);
+}
+
+@media (min-width: 64rem) {
+  .moldura {
+    --barra: 3.6rem; /* 46 px */
+
+    top: 4px;
+    right: auto; /* a posição e a largura vêm do moldura.js */
+    transform-origin: 0 0; /* encolhe a partir do canto (depth-scroll.js) */
+  }
+
+  .moldura__endereco {
+    width: 25rem; /* 320 px */
+  }
 }
 
 /* O menu fica por cima da cena */
@@ -148,8 +234,8 @@ main > section:last-child {
   z-index: 1;
 }
 
-/* A cena (abertura + caminho) empilha: caminho (1) → texto da abertura (2).
-   Assim o caminho fica atrás do título. */
+/* A cena (abertura + caminho) empilha: moldura (0) → caminho (1) → texto da
+   abertura (2). Assim o caminho fica atrás do título e na frente da moldura. */
 .cena {
   position: relative;
   isolation: isolate;
@@ -212,8 +298,15 @@ main > section:last-child {
    aperta um pouco, para os botões e o aviso de rolar caberem juntos */
 @media (max-width: 47.99rem) and (max-height: 45rem) {
   .abertura {
-    gap: var(--espaco-4);
-    padding-top: var(--espaco-5);
+    gap: var(--espaco-3);
+    padding-top: 2.375rem; /* 38 px: o mínimo para a pílula não encostar na barra da moldura */
+  }
+
+  /* A moldura também aperta: barra mais baixa, subindo um pouco no respiro do menu */
+  .moldura {
+    --barra: 2rem;
+
+    top: -6px;
   }
 
   .abertura__subtitulo {
@@ -223,7 +316,7 @@ main > section:last-child {
 
 @media (min-width: 48rem) and (max-height: 42rem) {
   .abertura {
-    padding-top: var(--espaco-8);
+    padding-top: 5.25rem; /* idem: a barra da moldura tem 50 px */
   }
 }
 

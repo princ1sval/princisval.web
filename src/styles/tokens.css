@@ -16,6 +16,8 @@
   --cor-grade: #1A1F1F;        /* linhas da grade de fundo */
   --cor-borda: #2E3534;        /* bordas de cards e botões secundários */
   --cor-superficie: #151A1A;   /* fundo das molduras de print (do esboço) */
+  --cor-moldura: #131919;      /* dentro da janela da abertura: um tom acima do carbono */
+  --cor-moldura-linha: #3A4341; /* o contorno dela */
 
   /* ---------- Fontes ---------- */
   /* Depois do nome da fonte vêm as reservas, caso ela não carregue */
